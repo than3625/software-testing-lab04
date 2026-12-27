@@ -1,0 +1,78 @@
+﻿test_id,requirement,type,test_name,status,time_ms,message
+TC-001,REQ-01,positive,test_positive_default_page_has_5_items,PASS,33.0,
+TC-002,REQ-01,positive,test_positive_page_2_limit_5,PASS,22.0,
+TC-003,REQ-01,edge,test_edge_limit_min_1,PASS,7.0,
+TC-004,REQ-01,edge,test_edge_limit_max_20,PASS,9.0,
+TC-005,REQ-01,edge,test_edge_page_exceeds_total,PASS,7.0,
+TC-006,REQ-01,negative,test_negative_invalid_pagination[page=0-page],PASS,13.0,
+TC-007,REQ-01,negative,test_negative_invalid_pagination[limit=0-limit],PASS,11.0,
+TC-008,REQ-01,negative,test_negative_invalid_pagination[limit=21-limit],PASS,11.0,
+TC-009,REQ-01,negative,test_negative_invalid_pagination[limit=abc-limit],FAIL,10.0,assert 500 == 422  +  where 500 = <Response [500]>.status_code
+TC-010,REQ-01,negative,test_negative_invalid_pagination[limit=-limit],FAIL,10.0,assert 500 == 422  +  where 500 = <Response [500]>.status_code
+TC-011,REQ-02,positive,test_positive_filter_category_case_insensitive,PASS,16.0,
+TC-012,REQ-02,positive,test_positive_filter_available_true,PASS,8.0,
+TC-013,REQ-02,edge,test_edge_category_with_spaces_and_lowercase,PASS,11.0,
+TC-014,REQ-02,negative,test_negative_invalid_category,PASS,9.0,
+TC-015,REQ-03,positive,test_positive_get_in_stock_dish,PASS,18.0,
+TC-016,REQ-03,edge,test_edge_get_out_of_stock_dish,FAIL,17.0,assert True is False
+TC-017,REQ-03,negative,test_negative_dish_not_found,PASS,12.0,
+TC-018,REQ-03,negative,test_negative_dish_id_not_integer,PASS,11.0,
+TC-019,REQ-04,negative,test_negative_wrong_password_returns_401,PASS,8.0,
+TC-020,REQ-04,positive,test_positive_login_student,PASS,11.0,
+TC-021,REQ-04,negative,test_negative_missing_or_wrong_type[payload0-email],PASS,9.0,
+TC-022,REQ-04,negative,test_negative_missing_or_wrong_type[payload1-password],PASS,8.0,
+TC-023,REQ-04,negative,test_negative_missing_or_wrong_type[payload2-email],PASS,10.0,
+TC-024,REQ-04,negative,test_negative_missing_or_wrong_type[payload3-password],PASS,8.0,
+TC-025,REQ-04,negative,test_negative_lock_account_after_3_failed_attempts,PASS,23.0,
+TC-026,REQ-05,negative,test_negative_post_dish_without_token,PASS,15.0,
+TC-027,REQ-05,negative,test_negative_post_dish_as_student,PASS,22.0,
+TC-028,REQ-05,negative,test_negative_patch_dish_as_student,PASS,12.0,
+TC-029,REQ-05,negative,test_negative_delete_dish_as_student,FAIL,4.0,assert 204 == 403  +  where 204 = <Response [204]>.status_code
+TC-030,REQ-05,negative,test_negative_delete_dish_invalid_token,PASS,6.0,
+TC-031,REQ-06,positive,test_positive_create_dish,PASS,26.0,
+TC-032,REQ-06,edge,test_edge_valid_boundaries[price-1000-True],PASS,9.0,
+TC-033,REQ-06,edge,test_edge_valid_boundaries[price-200000-True],PASS,7.0,
+TC-034,REQ-06,edge,test_edge_valid_boundaries[stock-0-False],FAIL,7.0,assert True is False
+TC-035,REQ-06,edge,test_edge_valid_boundaries[stock-500-True],PASS,7.0,
+TC-036,REQ-06,edge,test_edge_valid_boundaries[name-ab-True],PASS,8.0,
+TC-037,REQ-06,edge,test_edge_valid_boundaries[name-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA-True],PASS,12.0,
+TC-038,REQ-06,negative,test_negative_invalid_dish_fields[changes0-price],PASS,9.0,
+TC-039,REQ-06,negative,test_negative_invalid_dish_fields[changes1-price],PASS,7.0,
+TC-040,REQ-06,negative,test_negative_invalid_dish_fields[changes2-price],PASS,10.0,
+TC-041,REQ-06,negative,test_negative_invalid_dish_fields[changes3-stock],PASS,11.0,
+TC-042,REQ-06,negative,test_negative_invalid_dish_fields[changes4-stock],PASS,11.0,
+TC-043,REQ-06,negative,test_negative_invalid_dish_fields[changes5-stock],PASS,10.0,
+TC-044,REQ-06,negative,test_negative_invalid_dish_fields[changes6-stock],PASS,10.0,
+TC-045,REQ-06,negative,test_negative_invalid_dish_fields[changes7-stock],PASS,11.0,
+TC-046,REQ-06,negative,test_negative_invalid_dish_fields[changes8-name],PASS,11.0,
+TC-047,REQ-06,negative,test_negative_invalid_dish_fields[changes9-name],PASS,8.0,
+TC-048,REQ-06,negative,test_negative_invalid_dish_fields[changes10-name],PASS,7.0,
+TC-049,REQ-06,negative,test_negative_invalid_dish_fields[changes11-name],PASS,8.0,
+TC-050,REQ-06,negative,test_negative_duplicate_name_case_insensitive,FAIL,4.0,assert 201 == 409  +  where 201 = <Response [201]>.status_code
+TC-051,REQ-06,negative,test_negative_invalid_json_syntax,PASS,6.0,
+TC-052,REQ-07,positive,test_positive_patch_partial_update,PASS,19.0,
+TC-053,REQ-07,positive,test_positive_delete_unused_dish,PASS,14.0,
+TC-054,REQ-07,negative,test_negative_delete_dish_in_pending_order,PASS,23.0,
+TC-055,REQ-07,negative,test_negative_patch_nonexistent_dish,PASS,6.0,
+TC-056,REQ-08,positive,test_positive_create_order,PASS,23.0,
+TC-057,REQ-08,edge,test_edge_quantity_boundaries[1],PASS,14.0,
+TC-058,REQ-08,edge,test_edge_quantity_boundaries[10],PASS,12.0,
+TC-059,REQ-08,edge,test_edge_5_distinct_items,PASS,31.0,
+TC-060,REQ-08,negative,test_negative_invalid_items[items0],PASS,6.0,
+TC-061,REQ-08,negative,test_negative_invalid_items[items1],PASS,6.0,
+TC-062,REQ-08,negative,test_negative_invalid_items[items2],PASS,6.0,
+TC-063,REQ-08,negative,test_negative_invalid_items[items3],PASS,6.0,
+TC-064,REQ-08,negative,test_negative_invalid_items[items4],PASS,5.0,
+TC-065,REQ-09,positive,test_positive_stock_deducted_correctly,PASS,16.0,
+TC-066,REQ-09,negative,test_negative_out_of_stock_must_not_deduct_previous_item,FAIL,15.0,assert 9 == 10
+TC-067,REQ-09,negative,test_negative_nonexistent_second_dish_must_not_deduct_stock,FAIL,15.0,assert 9 == 10
+TC-068,REQ-10,positive,test_positive_owner_can_view_order,FAIL,4.0,"AssertionError: Không tạo được đơn test: {""error"":{""code"":""DISH_NOT_FOUND"",""message"":""Không tìm thấy món"",""dish_id"":1}} assert 404 == 201  +  where 404 = <Respo"
+TC-069,REQ-10,positive,test_positive_staff_can_view_order,FAIL,4.0,"AssertionError: Không tạo được đơn test: {""error"":{""code"":""DISH_NOT_FOUND"",""message"":""Không tìm thấy món"",""dish_id"":1}} assert 404 == 201  +  where 404 = <Respo"
+TC-070,REQ-10,negative,test_negative_other_student_forbidden,FAIL,7.0,"AssertionError: Không tạo được đơn test: {""error"":{""code"":""DISH_NOT_FOUND"",""message"":""Không tìm thấy món"",""dish_id"":1}} assert 404 == 201  +  where 404 = <Respo"
+TC-071,REQ-10,negative,test_negative_no_token_unauthorized,FAIL,4.0,"AssertionError: Không tạo được đơn test: {""error"":{""code"":""DISH_NOT_FOUND"",""message"":""Không tìm thấy món"",""dish_id"":1}} assert 404 == 201  +  where 404 = <Respo"
+TC-072,REQ-11,positive,test_positive_owner_cancel_restores_stock,PASS,20.0,
+TC-073,REQ-11,negative,test_negative_cancel_twice_returns_409,FAIL,4.0,"AssertionError: Không tạo được đơn test: {""error"":{""code"":""DISH_NOT_FOUND"",""message"":""Không tìm thấy món"",""dish_id"":1}} assert 404 == 201  +  where 404 = <Respo"
+TC-074,REQ-11,negative,test_negative_cancel_preparing_order_returns_409,FAIL,5.0,"AssertionError: Không tạo được đơn test: {""error"":{""code"":""DISH_NOT_FOUND"",""message"":""Không tìm thấy món"",""dish_id"":1}} assert 404 == 201  +  where 404 = <Respo"
+TC-075,REQ-11,negative,test_negative_other_student_cannot_cancel,FAIL,4.0,"AssertionError: Không tạo được đơn test: {""error"":{""code"":""DISH_NOT_FOUND"",""message"":""Không tìm thấy món"",""dish_id"":1}} assert 404 == 201  +  where 404 = <Respo"
+TC-076,REQ-12,positive,test_positive_valid_status_flow_and_latency,FAIL,4.0,"AssertionError: Không tạo được đơn test: {""error"":{""code"":""DISH_NOT_FOUND"",""message"":""Không tìm thấy món"",""dish_id"":1}} assert 404 == 201  +  where 404 = <Respo"
+TC-077,REQ-12,negative,test_negative_skip_status_pending_to_done,FAIL,5.0,"AssertionError: Không tạo được đơn test: {""error"":{""code"":""DISH_NOT_FOUND"",""message"":""Không tìm thấy món"",""dish_id"":1}} assert 404 == 201  +  where 404 = <Respo"
